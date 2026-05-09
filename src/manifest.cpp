@@ -36,7 +36,7 @@ void write_manifest(const std::string& path,
                     const std::vector<ManifestEntry>& entries,
                     const std::vector<RowAnim>& row_anims) {
     nlohmann::ordered_json j;
-    j["schema"] = "spriteforge.manifest.v1";
+    j["schema"] = "spritemotion.manifest.v1";
     j["sheet"] = {
         {"path", sheet_path},
         {"width", sheet_w},

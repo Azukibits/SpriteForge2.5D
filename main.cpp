@@ -40,15 +40,15 @@ struct Args {
 
 [[noreturn]] void usage_and_exit(int code) {
     std::cerr <<
-        "forge                         open native folder picker, encode video, then open it\n"
-        "forge --gui                   same as above\n"
+        "spritemotion                  open native folder picker, encode video, then open it\n"
+        "spritemotion --gui            same as above\n"
         "\n"
-        "forge --frames-dir <dir> [-o <outdir=out>] [--anim idle]\n"
+        "spritemotion --frames-dir <dir> [-o <outdir=out>] [--anim idle]\n"
         "      [--fps idle=6,walk=10] [--loop idle=1,attack=0]\n"
         "      [--threshold N=16] [--no-trim] [--no-preview] [--video]\n"
         "\n"
         "legacy sheet mode:\n"
-        "forge <input.png> [-o <outdir=out>]\n"
+        "spritemotion <input.png> [-o <outdir=out>]\n"
         "      [--threshold N=16] [--min-pixels N=8] [--merge-gap N=2]\n"
         "      [--row-map idle=0,walk=1,attack=2]\n"
         "      [--fps walk=8,attack=12]\n"

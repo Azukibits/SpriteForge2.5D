@@ -1,6 +1,6 @@
-# SpriteForge 2.5D
+# SpriteMotion
 
-SpriteForge 2.5D 是一个本地 2D 角色帧动画处理工具。它可以读取一组人物帧图，统一画布尺寸，生成动画清单、预览图，并通过 FFmpeg 合成为 MP4 视频。
+SpriteMotion 是一个本地 2D 角色帧动画视频生成工具。它可以读取一组人物帧图，统一画布尺寸，生成动画清单、预览图，并通过 FFmpeg 合成为 MP4 视频。
 
 当前版本以 Windows 本地工作流为主：运行程序后选择帧图文件夹，处理完成后自动打开生成的视频。
 
@@ -15,7 +15,7 @@ SpriteForge 2.5D 是一个本地 2D 角色帧动画处理工具。它可以读�
 - 输出 `manifest.json`
 - 输出 `preview_sheet.png`
 - 输出 `animation.mp4`
-- 保留旧版 sprite sheet 自动切帧模式
+- 保留 sprite sheet 自动切帧模式
 
 ## 目录格式
 
@@ -42,7 +42,7 @@ input_frames/
 构建完成后直接运行：
 
 ```bash
-build/forge.exe
+build/spritemotion.exe
 ```
 
 程序会弹出系统文件夹选择窗口。选择帧图文件夹后，会生成：
@@ -58,7 +58,7 @@ out/
 也可以显式进入本地窗口模式：
 
 ```bash
-build/forge.exe --gui
+build/spritemotion.exe --gui
 ```
 
 ## 命令行用法
@@ -66,7 +66,7 @@ build/forge.exe --gui
 处理帧图文件夹：
 
 ```bash
-build/forge.exe --frames-dir path/to/input_frames -o out --video
+build/spritemotion.exe --frames-dir path/to/input_frames -o out --video
 ```
 
 常用参数：
@@ -98,7 +98,7 @@ build/forge.exe --frames-dir path/to/input_frames -o out --video
 
 程序会按以下顺序查找 FFmpeg：
 
-1. 环境变量 `SPRITEFORGE_FFMPEG`
+1. 环境变量 `SPRITEMOTION_FFMPEG`
 2. 系统 `PATH`
 3. `D:\QT\ffmpeg\ffmpeg\bin\ffmpeg.exe`
 4. `C:\ffmpeg\bin\ffmpeg.exe`
@@ -106,17 +106,17 @@ build/forge.exe --frames-dir path/to/input_frames -o out --video
 如果 FFmpeg 不在默认位置，可以设置：
 
 ```bash
-set SPRITEFORGE_FFMPEG=D:\path\to\ffmpeg.exe
+set SPRITEMOTION_FFMPEG=D:\path\to\ffmpeg.exe
 ```
 
 H.264 编码要求宽高为偶数。程序会在编码阶段自动补齐到偶数尺寸，例如 `752x749` 会编码为 `752x750`。
 
-## 旧版 Sprite Sheet 模式
+## Sprite Sheet 模式
 
 仍然支持从一张 sprite sheet 自动切帧：
 
 ```bash
-build/forge.exe path/to/sheet.png -o out
+build/spritemotion.exe path/to/sheet.png -o out
 ```
 
 相关参数：
@@ -131,7 +131,7 @@ build/forge.exe path/to/sheet.png -o out
 
 ## Manifest
 
-`manifest.json` 使用 `spriteforge.manifest.v1`。
+`manifest.json` 使用 `spritemotion.manifest.v1`。
 
 主要字段：
 
@@ -160,8 +160,8 @@ cmake --build build
 ## 测试
 
 ```bash
-build/forge.exe --selftest
-build/forge.exe --write-test-sheet test/sheet.png
-build/forge.exe test/sheet.png -o test/sheet_out
-build/forge.exe --frames-dir test/frames_in -o test/seq_out --video
+build/spritemotion.exe --selftest
+build/spritemotion.exe --write-test-sheet test/sheet.png
+build/spritemotion.exe test/sheet.png -o test/sheet_out
+build/spritemotion.exe --frames-dir test/frames_in -o test/seq_out --video
 ```

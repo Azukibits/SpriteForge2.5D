@@ -1,7 +1,7 @@
 """
-SpriteForge 2.5D — Godot 4 project assembler.
+SpriteMotion — Godot 4 project assembler.
 
-Reads forge's manifest.json + frames/, emits a drop-in Godot 4 project:
+Reads SpriteMotion's manifest.json + frames/, emits a drop-in Godot 4 project:
   godot_project/
     project.godot
     character.tscn
@@ -54,7 +54,7 @@ class Manifest:
 def load_manifest(p: Path) -> Manifest:
     with p.open("r", encoding="utf-8") as f:
         j = json.load(f)
-    if j.get("schema") != "spriteforge.manifest.v1":
+    if j.get("schema") not in {"spritemotion.manifest.v1", "spriteforge.manifest.v1"}:
         raise ValueError(f"unsupported manifest schema: {j.get('schema')!r}")
     return Manifest(
         sheet_path=j["sheet"]["path"],
@@ -288,7 +288,7 @@ def copy_file(src: Path, dst: Path) -> None:
 
 
 def main(argv: Iterable[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Assemble a Godot 4 project from forge output.")
+    p = argparse.ArgumentParser(description="Assemble a Godot 4 project from SpriteMotion output.")
     p.add_argument("forge_outdir", type=Path, help="Directory containing manifest.json + frames/")
     p.add_argument("-g", "--godot", required=True, type=Path, help="Target Godot project directory")
     p.add_argument("--stack", type=int, default=16, help="Number of stacked slices (default 16)")

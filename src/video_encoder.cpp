@@ -57,6 +57,10 @@ std::string quote_text(const std::string& text) {
 #endif
 
 fs::path find_ffmpeg() {
+    if (const char* env = std::getenv("SPRITEMOTION_FFMPEG"); env && *env) {
+        fs::path p(env);
+        if (fs::exists(p)) return p;
+    }
     if (const char* env = std::getenv("SPRITEFORGE_FFMPEG"); env && *env) {
         fs::path p(env);
         if (fs::exists(p)) return p;
@@ -93,7 +97,7 @@ fs::path find_ffmpeg() {
     for (const auto& p : candidates) {
         if (fs::exists(p)) return p;
     }
-    throw std::runtime_error("ffmpeg.exe not found. Set SPRITEFORGE_FFMPEG to ffmpeg.exe");
+    throw std::runtime_error("ffmpeg.exe not found. Set SPRITEMOTION_FFMPEG to ffmpeg.exe");
 }
 
 #ifdef _WIN32
