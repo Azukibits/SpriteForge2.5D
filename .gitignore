@@ -1,0 +1,19 @@
+# build artifacts
+/build/
+/cmake-build-debug/
+/cmake-build-release/
+/cmake-build-*/
+
+# forge output
+/out/
+/test_e2e/
+
+# ide
+/.idea/
+/.vscode/
+/.claude/
+*.user
+
+# python
+__pycache__/
+*.pyc
